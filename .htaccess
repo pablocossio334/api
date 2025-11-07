@@ -1,0 +1,17 @@
+# Bloquear listado de directorios
+Options -Indexes
+
+# Forzar UTF-8
+AddDefaultCharset utf-8
+
+# Habilitar rewrite
+RewriteEngine On
+RewriteBase /API/
+
+# Si el archivo o carpeta existe, servirlo tal cual
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Enrutar todo lo demás a index.php (router)
+RewriteRule ^(.+)$ index.php [QSA,L]
